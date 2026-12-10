@@ -33,6 +33,28 @@ class SolverRunnerTool:
         var_to_idx = {name: i for i, name in enumerate(var_names)}
         n_vars = len(var_names)
 
+        referenced = set(model.objective.coefficients)
+        for constraint in model.constraints:
+            referenced.update(constraint.coefficients)
+        unknown = sorted(referenced.difference(var_names))
+        row_names = [constraint.name for constraint in model.constraints]
+        values = [model.objective.constant, *model.objective.coefficients.values()]
+        for variable in model.variables:
+            values.append(variable.lower_bound)
+            if variable.upper_bound is not None:
+                values.append(variable.upper_bound)
+        for constraint in model.constraints:
+            values.extend([constraint.rhs, *constraint.coefficients.values()])
+        problem = None
+        if unknown:
+            problem = f"Undeclared variables: {', '.join(unknown)}"
+        elif len(var_to_idx) != n_vars or len(set(row_names)) != len(row_names):
+            problem = "Variable and constraint identifiers must be unique within their type"
+        elif not np.isfinite(values).all():
+            problem = "Model contains nonfinite numeric values"
+        if problem:
+            return SolverResult(success=False, status_code=-1, status_message=problem)
+
         if n_vars == 0:
             return SolverResult(
                 success=False,
@@ -44,8 +66,7 @@ class SolverRunnerTool:
         # Objective vector c
         c = np.zeros(n_vars, dtype=np.float64)
         for var_name, coeff in model.objective.coefficients.items():
-            if var_name in var_to_idx:
-                c[var_to_idx[var_name]] = coeff
+            c[var_to_idx[var_name]] = coeff
 
         # HiGHS minimizes c^T x. If MAXIMIZE, invert c
         is_maximize = model.objective.sense == OptimizationSense.MAXIMIZE
@@ -81,11 +102,7 @@ class SolverRunnerTool:
         for c_item in model.constraints:
             row = np.zeros(n_vars, dtype=np.float64)
             for var_name, coeff in c_item.coefficients.items():
-                if var_name in var_to_idx:
-                    row[var_to_idx[var_name]] = coeff
-                else:
-                    # Variable in constraint not declared in variables list
-                    pass
+                row[var_to_idx[var_name]] = coeff
 
             A_rows.append(row)
             constraint_names.append(c_item.name)

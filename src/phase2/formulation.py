@@ -47,6 +47,10 @@ def read(text):
             quantities["kind"] = domain[1].lower()
         elif objective and "early" not in quantities:
             quantities.update(early=objective[1], late=objective[2])
+        elif line.lower() == "late volume may be no greater than half the early volume":
+            rules.append((source, "<=", 0, {"early": -1, "late": 2}))
+        elif line.lower() == "early volume must exceed late volume by at least three units":
+            rules.append((source, ">=", 3, {"early": 1, "late": -1}))
         else:
             for pattern, sense, weights in REQUIREMENTS:
                 match = re.fullmatch(pattern, line, re.I)
