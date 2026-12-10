@@ -1,0 +1,2450 @@
+[
+  {
+    "id": "D1-01/clean",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 50 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+    "outcome": {
+      "initial_audit_flag": false,
+      "id": "D1-01/clean",
+      "group": "D1-01",
+      "variant": "clean",
+      "exact": true,
+      "optimal": true,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ACCEPT_AND_EXECUTE",
+      "execution_correct": true,
+      "accepted_error": false,
+      "failure": "",
+      "matched": 5,
+      "gold_rows": 5,
+      "pred_rows": 5,
+      "extra_rows": 0,
+      "wl": "ff5bbfbe47ddaaadaf39184775eec5691125a31517c500987498489c504a4533.e1904da594569f75f195f3e73917d19813a0a2c293c56a0dee4c9055efdf6065",
+      "score": 0.0,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.964
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 50 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0
+          },
+          "solve_time_ms": 1.353338000058102,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "paraphrase",
+        "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Together the shifts must cover 50 units or more. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Together the shifts must cover 50 units or more.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0
+          },
+          "solve_time_ms": 0.907896999933655,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "invariance",
+        "matched": true,
+        "attempt": 2
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ACCEPT_AND_EXECUTE",
+        "reason": "Solver reached an optimum. Audit score 0.0000 is within 0.0000."
+      }
+    ]
+  },
+  {
+    "id": "D1-01/paraphrase",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Together the shifts must cover 50 units or more. The early shift can handle at most 41 units. The late shift can handle at most 19 units. At least 5 units must run late. Labor allows 74 hours with early units using one and late units using two.",
+    "outcome": {
+      "initial_audit_flag": false,
+      "id": "D1-01/paraphrase",
+      "group": "D1-01",
+      "variant": "paraphrase",
+      "exact": true,
+      "optimal": true,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ACCEPT_AND_EXECUTE",
+      "execution_correct": true,
+      "accepted_error": false,
+      "failure": "",
+      "matched": 5,
+      "gold_rows": 5,
+      "pred_rows": 5,
+      "extra_rows": 0,
+      "wl": "ff5bbfbe47ddaaadaf39184775eec5691125a31517c500987498489c504a4533.e1904da594569f75f195f3e73917d19813a0a2c293c56a0dee4c9055efdf6065",
+      "score": 0.0,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.5032
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Together the shifts must cover 50 units or more.",
+          "The early shift can handle at most 41 units.",
+          "The late shift can handle at most 19 units.",
+          "At least 5 units must run late.",
+          "Labor allows 74 hours with early units using one and late units using two."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Together the shifts must cover 50 units or more.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "The early shift can handle at most 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "The late shift can handle at most 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "At least 5 units must run late.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Labor allows 74 hours with early units using one and late units using two.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0
+          },
+          "solve_time_ms": 0.8313009999483256,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "paraphrase",
+        "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Together the shifts must cover 50 units or more. Limit the early shift to 41 units. Limit the late shift to 19 units. At least 5 units must run late. Labor allows 74 hours with early units using one and late units using two."
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Together the shifts must cover 50 units or more.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "At least 5 units must run late.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Labor allows 74 hours with early units using one and late units using two.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0
+          },
+          "solve_time_ms": 0.914265999995223,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "invariance",
+        "matched": true,
+        "attempt": 2
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ACCEPT_AND_EXECUTE",
+        "reason": "Solver reached an optimum. Audit score 0.0000 is within 0.0000."
+      }
+    ]
+  },
+  {
+    "id": "D1-01/transient_drop",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 50 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+    "outcome": {
+      "initial_audit_flag": true,
+      "id": "D1-01/transient_drop",
+      "group": "D1-01",
+      "variant": "transient_drop",
+      "exact": true,
+      "optimal": true,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ACCEPT_AND_EXECUTE",
+      "execution_correct": true,
+      "accepted_error": false,
+      "failure": "",
+      "matched": 5,
+      "gold_rows": 5,
+      "pred_rows": 5,
+      "extra_rows": 0,
+      "wl": "ff5bbfbe47ddaaadaf39184775eec5691125a31517c500987498489c504a4533",
+      "score": 0.0,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.0677
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 50 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0
+          },
+          "solve_time_ms": 0.7368089999317817,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 4,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+        ],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.19999999999999996
+      },
+      {
+        "state": "retry",
+        "feedback": " Missing ['Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.']. Unrecognized []. Extra rows 0. []",
+        "after_attempt": 1
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0
+          },
+          "solve_time_ms": 0.8602949999385601,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 2,
+        "action": "ACCEPT_AND_EXECUTE",
+        "reason": "Solver reached an optimum. Audit score 0.0000 is within 0.0000."
+      }
+    ]
+  },
+  {
+    "id": "D1-01/persistent_flip",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 50 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+    "outcome": {
+      "initial_audit_flag": true,
+      "id": "D1-01/persistent_flip",
+      "group": "D1-01",
+      "variant": "persistent_flip",
+      "exact": false,
+      "optimal": false,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ESCALATE_TO_HUMAN",
+      "execution_correct": false,
+      "accepted_error": false,
+      "failure": "changed_structure_or_coefficient",
+      "matched": 4,
+      "gold_rows": 5,
+      "pred_rows": 5,
+      "extra_rows": 1,
+      "wl": "237076011f1b3cc52604f1d93667e705d25b8f55dc2a9526af6e4c317d1ca2ce",
+      "score": 0.2,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.6934
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 50 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 51.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1066.0,
+          "variable_values": {
+            "early": 32.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 9.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 4.0
+          },
+          "solve_time_ms": 1.0425899999972899,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 4,
+        "requirements": 5,
+        "extra": 1,
+        "missing": [
+          "Schedule at least 50 units in total."
+        ],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.2
+      },
+      {
+        "state": "retry",
+        "feedback": " Missing ['Schedule at least 50 units in total.']. Unrecognized []. Extra rows 1. []",
+        "after_attempt": 1
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 51.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1066.0,
+          "variable_values": {
+            "early": 32.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 9.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 4.0
+          },
+          "solve_time_ms": 0.9888689999115741,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 4,
+        "requirements": 5,
+        "extra": 1,
+        "missing": [
+          "Schedule at least 50 units in total."
+        ],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.2
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ESCALATE_TO_HUMAN",
+        "reason": "Audit score 0.2000 exceeds 0.0000."
+      }
+    ]
+  },
+  {
+    "id": "D1-01/persistent_extra",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 50 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+    "outcome": {
+      "initial_audit_flag": true,
+      "id": "D1-01/persistent_extra",
+      "group": "D1-01",
+      "variant": "persistent_extra",
+      "exact": false,
+      "optimal": true,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ESCALATE_TO_HUMAN",
+      "execution_correct": false,
+      "accepted_error": false,
+      "failure": "extra_row",
+      "matched": 5,
+      "gold_rows": 5,
+      "pred_rows": 6,
+      "extra_rows": 1,
+      "wl": "605d8e1dedeac8b76c1ca1c45685440cabf67025772a070e43d36fa4cfcfafe8",
+      "score": 0.16666666666666666,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.2966
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 50 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "unrequested",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 100.0,
+              "source_sentence": "",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0,
+            "unrequested": 81.0
+          },
+          "solve_time_ms": 0.934537000034652,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 1,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.16666666666666666
+      },
+      {
+        "state": "retry",
+        "feedback": " Missing []. Unrecognized []. Extra rows 1. []",
+        "after_attempt": 1
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "unrequested",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 100.0,
+              "source_sentence": "",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0,
+            "unrequested": 81.0
+          },
+          "solve_time_ms": 0.8408959999997023,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 1,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.16666666666666666
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ESCALATE_TO_HUMAN",
+        "reason": "Audit score 0.1667 exceeds 0.0000."
+      }
+    ]
+  },
+  {
+    "id": "D1-01/contradiction",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 61 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+    "outcome": {
+      "initial_audit_flag": false,
+      "id": "D1-01/contradiction",
+      "group": "D1-01",
+      "variant": "contradiction",
+      "exact": true,
+      "optimal": false,
+      "reference_feasible": false,
+      "solver_ok": false,
+      "action": "ABSTAIN_UNCERTAIN",
+      "execution_correct": false,
+      "accepted_error": false,
+      "failure": "",
+      "matched": 5,
+      "gold_rows": 5,
+      "pred_rows": 5,
+      "extra_rows": 0,
+      "wl": "5added5e1918d3d52bb6daabb08c907c3d721a42f38bbf8bcc00a4773be9d516",
+      "score": 0.0,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 1.71
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 61 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 61.0,
+              "source_sentence": "Schedule at least 61 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": false,
+          "status_code": 2,
+          "status_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "objective_value": null,
+          "variable_values": {},
+          "slack_values": {},
+          "solve_time_ms": 0.6167189999359834,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "retry",
+        "feedback": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "after_attempt": 1
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 61.0,
+              "source_sentence": "Schedule at least 61 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": false,
+          "status_code": 2,
+          "status_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "objective_value": null,
+          "variable_values": {},
+          "slack_values": {},
+          "solve_time_ms": 0.6759070000725842,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 5,
+        "requirements": 5,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ABSTAIN_UNCERTAIN",
+        "reason": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      }
+    ]
+  },
+  {
+    "id": "D1-01/ratio_policy",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 50 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit. Late volume may be no greater than half the early volume.",
+    "outcome": {
+      "initial_audit_flag": false,
+      "id": "D1-01/ratio_policy",
+      "group": "D1-01",
+      "variant": "ratio_policy",
+      "exact": true,
+      "optimal": true,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ACCEPT_AND_EXECUTE",
+      "execution_correct": true,
+      "accepted_error": false,
+      "failure": "",
+      "matched": 6,
+      "gold_rows": 6,
+      "pred_rows": 6,
+      "extra_rows": 0,
+      "wl": "8503d589e7442307b75d6fae87699215a753e1affb75e10c41557f03ef36ffb8",
+      "score": 0.0,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.6082
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 50 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+          "Late volume may be no greater than half the early volume."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r6",
+              "coefficients": {
+                "early": -1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 0.0,
+              "source_sentence": "Late volume may be no greater than half the early volume.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1074.0,
+          "variable_values": {
+            "early": 34.0,
+            "late": 16.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 7.0,
+            "r3": 3.0,
+            "r4": 11.0,
+            "r5": 8.0,
+            "r6": 2.0
+          },
+          "solve_time_ms": 0.9971509999786576,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 6,
+        "requirements": 6,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "paraphrase",
+        "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Together the shifts must cover 50 units or more. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit. Late volume may be no greater than half the early volume."
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Together the shifts must cover 50 units or more.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r6",
+              "coefficients": {
+                "early": -1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 0.0,
+              "source_sentence": "Late volume may be no greater than half the early volume.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1074.0,
+          "variable_values": {
+            "early": 34.0,
+            "late": 16.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 7.0,
+            "r3": 3.0,
+            "r4": 11.0,
+            "r5": 8.0,
+            "r6": 2.0
+          },
+          "solve_time_ms": 0.9089580000818387,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 6,
+        "requirements": 6,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "invariance",
+        "matched": true,
+        "attempt": 2
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ACCEPT_AND_EXECUTE",
+        "reason": "Solver reached an optimum. Audit score 0.0000 is within 0.0000."
+      }
+    ]
+  },
+  {
+    "id": "D1-01/coupled_policy",
+    "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Schedule at least 50 units in total. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit. Early volume must exceed late volume by at least three units.",
+    "outcome": {
+      "initial_audit_flag": false,
+      "id": "D1-01/coupled_policy",
+      "group": "D1-01",
+      "variant": "coupled_policy",
+      "exact": true,
+      "optimal": true,
+      "reference_feasible": true,
+      "solver_ok": true,
+      "action": "ACCEPT_AND_EXECUTE",
+      "execution_correct": true,
+      "accepted_error": false,
+      "failure": "",
+      "matched": 6,
+      "gold_rows": 6,
+      "pred_rows": 6,
+      "extra_rows": 0,
+      "wl": "40b3859478202fd2cd4b995de2c6ee1c312a01254f0475d9a8af88d3fd7f9f09",
+      "score": 0.0,
+      "generations": 2,
+      "solver_calls": 2,
+      "tokens": 0,
+      "latency_ms": 2.3749
+    },
+    "trajectory": [
+      {
+        "state": "parse",
+        "sentences": [
+          "Plan two shifts for baggage handling.",
+          "Use nonnegative whole units.",
+          "Minimize cost at 25 per early unit and 14 per late unit.",
+          "Schedule at least 50 units in total.",
+          "Limit the early shift to 41 units.",
+          "Limit the late shift to 19 units.",
+          "Reserve at least 5 units for the late shift.",
+          "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+          "Early volume must exceed late volume by at least three units."
+        ]
+      },
+      {
+        "state": "formulate",
+        "attempt": 1,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Schedule at least 50 units in total.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r6",
+              "coefficients": {
+                "early": 1.0,
+                "late": -1.0
+              },
+              "sense": ">=",
+              "rhs": 3.0,
+              "source_sentence": "Early volume must exceed late volume by at least three units.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 1,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0,
+            "r6": 9.0
+          },
+          "solve_time_ms": 0.8300389999931213,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 1,
+        "matched": 6,
+        "requirements": 6,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "paraphrase",
+        "text": "Plan two shifts for baggage handling. Use nonnegative whole units. Minimize cost at 25 per early unit and 14 per late unit. Together the shifts must cover 50 units or more. Limit the early shift to 41 units. Limit the late shift to 19 units. Reserve at least 5 units for the late shift. Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit. Early volume must exceed late volume by at least three units."
+      },
+      {
+        "state": "formulate",
+        "attempt": 2,
+        "model": {
+          "problem_id": "input",
+          "problem_name": "Two-shift allocation",
+          "problem_type": "MILP",
+          "variables": [
+            {
+              "name": "early",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            },
+            {
+              "name": "late",
+              "var_type": "INTEGER",
+              "lower_bound": 0.0,
+              "upper_bound": null,
+              "description": ""
+            }
+          ],
+          "objective": {
+            "sense": "MINIMIZE",
+            "coefficients": {
+              "early": 25.0,
+              "late": 14.0
+            },
+            "constant": 0.0,
+            "description": ""
+          },
+          "constraints": [
+            {
+              "name": "r1",
+              "coefficients": {
+                "early": 1.0,
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 50.0,
+              "source_sentence": "Together the shifts must cover 50 units or more.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r2",
+              "coefficients": {
+                "early": 1.0
+              },
+              "sense": "<=",
+              "rhs": 41.0,
+              "source_sentence": "Limit the early shift to 41 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r3",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": "<=",
+              "rhs": 19.0,
+              "source_sentence": "Limit the late shift to 19 units.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r4",
+              "coefficients": {
+                "late": 1.0
+              },
+              "sense": ">=",
+              "rhs": 5.0,
+              "source_sentence": "Reserve at least 5 units for the late shift.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r5",
+              "coefficients": {
+                "early": 1.0,
+                "late": 2.0
+              },
+              "sense": "<=",
+              "rhs": 74.0,
+              "source_sentence": "Use no more than 74 labor hours at 1 hour per early unit and 2 per late unit.",
+              "category": "OPERATIONAL"
+            },
+            {
+              "name": "r6",
+              "coefficients": {
+                "early": 1.0,
+                "late": -1.0
+              },
+              "sense": ">=",
+              "rhs": 3.0,
+              "source_sentence": "Early volume must exceed late volume by at least three units.",
+              "category": "OPERATIONAL"
+            }
+          ]
+        }
+      },
+      {
+        "state": "solve",
+        "attempt": 2,
+        "solver": {
+          "success": true,
+          "status_code": 0,
+          "status_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "objective_value": 1041.0,
+          "variable_values": {
+            "early": 31.0,
+            "late": 19.0
+          },
+          "slack_values": {
+            "r1": 0.0,
+            "r2": 10.0,
+            "r3": 0.0,
+            "r4": 14.0,
+            "r5": 5.0,
+            "r6": 9.0
+          },
+          "solve_time_ms": 0.8135749999382824,
+          "solver_name": "HiGHS"
+        }
+      },
+      {
+        "state": "verify",
+        "attempt": 2,
+        "matched": 6,
+        "requirements": 6,
+        "extra": 0,
+        "missing": [],
+        "unrecognized": [],
+        "issues": [],
+        "score": 0.0
+      },
+      {
+        "state": "invariance",
+        "matched": true,
+        "attempt": 2
+      },
+      {
+        "state": "decision",
+        "selected_attempt": 1,
+        "action": "ACCEPT_AND_EXECUTE",
+        "reason": "Solver reached an optimum. Audit score 0.0000 is within 0.0000."
+      }
+    ]
+  }
+]

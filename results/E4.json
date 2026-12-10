@@ -1,0 +1,847 @@
+{
+  "settings": {
+    "split": "test",
+    "cases": 400,
+    "groups": 50,
+    "provider": "opsor-grammar-v2",
+    "seeds": [
+      4015
+    ],
+    "temperature": null,
+    "alpha": 0.05,
+    "attempt_limit": 2,
+    "token_budget": 20000,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pydantic": "2.13.4",
+    "base_paper_checkpoint_reproduced": false
+  },
+  "runs": {
+    "debugger/4015": {
+      "n": 400,
+      "semantic_accuracy": 0.625,
+      "objective_accuracy_on_feasible": 0.856734,
+      "ccr": 0.952381,
+      "hcr": 0.047619,
+      "sis": 1.0,
+      "initial_audit_flag_rate": null,
+      "correct_models_per_generation": 0.554324,
+      "correct_models_per_1k_tokens": null,
+      "accepted": 349,
+      "coverage": 0.8725,
+      "accepted_errors": 150,
+      "accepted_error_rate": 0.429799,
+      "escalation_precision": null,
+      "decisions": {
+        "ACCEPT_AND_EXECUTE": 349,
+        "ABSTAIN_UNCERTAIN": 51
+      },
+      "failures": {
+        "missing_row": 50,
+        "changed_structure_or_coefficient": 50,
+        "extra_row": 50
+      },
+      "mean_generations": 1.1275,
+      "mean_solver_calls": 1.1275,
+      "mean_tokens": 0,
+      "latency_ms_mean": 1.145,
+      "latency_ms_p95": 1.866794999999998,
+      "by_variant": {
+        "clean": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 1.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 1,
+          "mean_solver_calls": 1,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.05382,
+          "latency_ms_p95": 1.243055
+        },
+        "contradiction": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": null,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": null,
+          "escalation_precision": null,
+          "decisions": {
+            "ABSTAIN_UNCERTAIN": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.795584,
+          "latency_ms_p95": 2.045725
+        },
+        "coupled_policy": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 1.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 1,
+          "mean_solver_calls": 1,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.044176,
+          "latency_ms_p95": 1.27395
+        },
+        "paraphrase": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 1.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 1,
+          "mean_solver_calls": 1,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.069902,
+          "latency_ms_p95": 1.27639
+        },
+        "persistent_extra": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.166667,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 50,
+          "accepted_error_rate": 1.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {
+            "extra_row": 50
+          },
+          "mean_generations": 1,
+          "mean_solver_calls": 1,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.065546,
+          "latency_ms_p95": 1.2715599999999998
+        },
+        "persistent_flip": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 0.0,
+          "ccr": 0.8,
+          "hcr": 0.2,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 50,
+          "accepted_error_rate": 1.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {
+            "changed_structure_or_coefficient": 50
+          },
+          "mean_generations": 1,
+          "mean_solver_calls": 1,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.049274,
+          "latency_ms_p95": 1.21556
+        },
+        "ratio_policy": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.980392,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 49,
+          "coverage": 0.98,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 49,
+            "ABSTAIN_UNCERTAIN": 1
+          },
+          "failures": {},
+          "mean_generations": 1.02,
+          "mean_solver_calls": 1.02,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.072572,
+          "latency_ms_p95": 1.3562799999999997
+        },
+        "transient_drop": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 0.8,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 50,
+          "accepted_error_rate": 1.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {
+            "missing_row": 50
+          },
+          "mean_generations": 1,
+          "mean_solver_calls": 1,
+          "mean_tokens": 0,
+          "latency_ms_mean": 1.009126,
+          "latency_ms_p95": 1.16968
+        }
+      }
+    },
+    "proposed/4015": {
+      "n": 400,
+      "semantic_accuracy": 0.75,
+      "objective_accuracy_on_feasible": 0.856734,
+      "ccr": 0.97619,
+      "hcr": 0.046512,
+      "sis": 1.0,
+      "initial_audit_flag_rate": 0.375,
+      "correct_models_per_generation": 0.375,
+      "correct_models_per_1k_tokens": null,
+      "accepted": 249,
+      "coverage": 0.6225,
+      "accepted_errors": 0,
+      "accepted_error_rate": 0.0,
+      "escalation_precision": 1.0,
+      "decisions": {
+        "ACCEPT_AND_EXECUTE": 249,
+        "ESCALATE_TO_HUMAN": 100,
+        "ABSTAIN_UNCERTAIN": 51
+      },
+      "failures": {
+        "changed_structure_or_coefficient": 50,
+        "extra_row": 50
+      },
+      "mean_generations": 2,
+      "mean_solver_calls": 2,
+      "mean_tokens": 0,
+      "latency_ms_mean": 2.341406,
+      "latency_ms_p95": 2.9822249999999997,
+      "by_variant": {
+        "clean": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": 0.0,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.508684,
+          "latency_ms_p95": 3.19296
+        },
+        "contradiction": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": null,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": 0.0,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": null,
+          "escalation_precision": null,
+          "decisions": {
+            "ABSTAIN_UNCERTAIN": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.048278,
+          "latency_ms_p95": 2.7984649999999984
+        },
+        "coupled_policy": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": 0.0,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.477154,
+          "latency_ms_p95": 3.033495
+        },
+        "paraphrase": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": 0.0,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.426308,
+          "latency_ms_p95": 2.8998
+        },
+        "persistent_extra": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.166667,
+          "sis": null,
+          "initial_audit_flag_rate": 1.0,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": null,
+          "escalation_precision": 1.0,
+          "decisions": {
+            "ESCALATE_TO_HUMAN": 50
+          },
+          "failures": {
+            "extra_row": 50
+          },
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.375712,
+          "latency_ms_p95": 3.225274999999998
+        },
+        "persistent_flip": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 0.0,
+          "ccr": 0.8,
+          "hcr": 0.2,
+          "sis": null,
+          "initial_audit_flag_rate": 1.0,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": null,
+          "escalation_precision": 1.0,
+          "decisions": {
+            "ESCALATE_TO_HUMAN": 50
+          },
+          "failures": {
+            "changed_structure_or_coefficient": 50
+          },
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.225318,
+          "latency_ms_p95": 2.737085
+        },
+        "ratio_policy": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": 0.0,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 49,
+          "coverage": 0.98,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 49,
+            "ABSTAIN_UNCERTAIN": 1
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.483134,
+          "latency_ms_p95": 3.055885
+        },
+        "transient_drop": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": 1.0,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.18666,
+          "latency_ms_p95": 2.668995
+        }
+      },
+      "risk_coverage": [
+        {
+          "alpha": 0.01,
+          "q": null,
+          "accepted": 0,
+          "coverage": 0.0,
+          "risk": null
+        },
+        {
+          "alpha": 0.05,
+          "q": 0.0,
+          "accepted": 249,
+          "coverage": 0.6225,
+          "risk": 0.0
+        },
+        {
+          "alpha": 0.1,
+          "q": 0.0,
+          "accepted": 249,
+          "coverage": 0.6225,
+          "risk": 0.0
+        },
+        {
+          "alpha": 0.2,
+          "q": 0.0,
+          "accepted": 249,
+          "coverage": 0.6225,
+          "risk": 0.0
+        }
+      ]
+    },
+    "best_of_n/4015": {
+      "n": 400,
+      "semantic_accuracy": 0.75,
+      "objective_accuracy_on_feasible": 0.856734,
+      "ccr": 0.97619,
+      "hcr": 0.046512,
+      "sis": 1.0,
+      "initial_audit_flag_rate": null,
+      "correct_models_per_generation": 0.375,
+      "correct_models_per_1k_tokens": null,
+      "accepted": 349,
+      "coverage": 0.8725,
+      "accepted_errors": 100,
+      "accepted_error_rate": 0.286533,
+      "escalation_precision": null,
+      "decisions": {
+        "ACCEPT_AND_EXECUTE": 349,
+        "ABSTAIN_UNCERTAIN": 51
+      },
+      "failures": {
+        "changed_structure_or_coefficient": 50,
+        "extra_row": 50
+      },
+      "mean_generations": 2,
+      "mean_solver_calls": 2,
+      "mean_tokens": 0,
+      "latency_ms_mean": 2.1506815,
+      "latency_ms_p95": 3.002129999999999,
+      "by_variant": {
+        "clean": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.12656,
+          "latency_ms_p95": 2.9869899999999996
+        },
+        "contradiction": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": null,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": null,
+          "escalation_precision": null,
+          "decisions": {
+            "ABSTAIN_UNCERTAIN": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.217322,
+          "latency_ms_p95": 2.499705
+        },
+        "coupled_policy": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.150482,
+          "latency_ms_p95": 3.015125
+        },
+        "paraphrase": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.173666,
+          "latency_ms_p95": 2.9684999999999993
+        },
+        "persistent_extra": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.166667,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 50,
+          "accepted_error_rate": 1.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {
+            "extra_row": 50
+          },
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.158302,
+          "latency_ms_p95": 3.191619999999999
+        },
+        "persistent_flip": {
+          "n": 50,
+          "semantic_accuracy": 0.0,
+          "objective_accuracy_on_feasible": 0.0,
+          "ccr": 0.8,
+          "hcr": 0.2,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.0,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 50,
+          "accepted_error_rate": 1.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {
+            "changed_structure_or_coefficient": 50
+          },
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.091834,
+          "latency_ms_p95": 2.6960699999999997
+        },
+        "ratio_policy": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 49,
+          "coverage": 0.98,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 49,
+            "ABSTAIN_UNCERTAIN": 1
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.200926,
+          "latency_ms_p95": 3.02408
+        },
+        "transient_drop": {
+          "n": 50,
+          "semantic_accuracy": 1.0,
+          "objective_accuracy_on_feasible": 1.0,
+          "ccr": 1.0,
+          "hcr": 0.0,
+          "sis": null,
+          "initial_audit_flag_rate": null,
+          "correct_models_per_generation": 0.5,
+          "correct_models_per_1k_tokens": null,
+          "accepted": 50,
+          "coverage": 1.0,
+          "accepted_errors": 0,
+          "accepted_error_rate": 0.0,
+          "escalation_precision": null,
+          "decisions": {
+            "ACCEPT_AND_EXECUTE": 50
+          },
+          "failures": {},
+          "mean_generations": 2,
+          "mean_solver_calls": 2,
+          "mean_tokens": 0,
+          "latency_ms_mean": 2.08636,
+          "latency_ms_p95": 2.8966999999999996
+        }
+      }
+    }
+  },
+  "across_seeds": {
+    "debugger": {
+      "semantic_accuracy": {
+        "mean": 0.625,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "accepted_error_rate": {
+        "mean": 0.429799,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "coverage": {
+        "mean": 0.8725,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "mean_tokens": {
+        "mean": 0,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "latency_ms_mean": {
+        "mean": 1.145,
+        "sample_sd": null,
+        "defined_runs": 1
+      }
+    },
+    "proposed": {
+      "semantic_accuracy": {
+        "mean": 0.75,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "accepted_error_rate": {
+        "mean": 0.0,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "coverage": {
+        "mean": 0.6225,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "mean_tokens": {
+        "mean": 0,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "latency_ms_mean": {
+        "mean": 2.341406,
+        "sample_sd": null,
+        "defined_runs": 1
+      }
+    },
+    "best_of_n": {
+      "semantic_accuracy": {
+        "mean": 0.75,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "accepted_error_rate": {
+        "mean": 0.286533,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "coverage": {
+        "mean": 0.8725,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "mean_tokens": {
+        "mean": 0,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "latency_ms_mean": {
+        "mean": 2.1506815,
+        "sample_sd": null,
+        "defined_runs": 1
+      }
+    }
+  }
+}

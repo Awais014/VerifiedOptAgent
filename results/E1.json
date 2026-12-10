@@ -1,0 +1,81 @@
+{
+  "settings": {
+    "split": "test",
+    "cases": 400,
+    "groups": 50,
+    "provider": "opsor-grammar-v2",
+    "seeds": [
+      4015
+    ],
+    "temperature": null,
+    "alpha": 0.05,
+    "attempt_limit": 2,
+    "token_budget": 20000,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pydantic": "2.13.4",
+    "base_paper_checkpoint_reproduced": false
+  },
+  "runs": {
+    "direct/4015": {
+      "n": 400,
+      "semantic_accuracy": 0.625,
+      "objective_accuracy_on_feasible": 0.856734,
+      "ccr": 0.952381,
+      "hcr": 0.047619,
+      "sis": 1.0,
+      "initial_audit_flag_rate": null,
+      "correct_models_per_generation": 0.625,
+      "correct_models_per_1k_tokens": null,
+      "accepted": 349,
+      "coverage": 0.8725,
+      "accepted_errors": 150,
+      "accepted_error_rate": 0.429799,
+      "escalation_precision": null,
+      "decisions": {
+        "ACCEPT_AND_EXECUTE": 349,
+        "ABSTAIN_UNCERTAIN": 51
+      },
+      "failures": {
+        "missing_row": 50,
+        "changed_structure_or_coefficient": 50,
+        "extra_row": 50
+      },
+      "mean_generations": 1,
+      "mean_solver_calls": 1,
+      "mean_tokens": 0,
+      "latency_ms_mean": 1.0206155,
+      "latency_ms_p95": 1.2235999999999998
+    }
+  },
+  "across_seeds": {
+    "direct": {
+      "semantic_accuracy": {
+        "mean": 0.625,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "accepted_error_rate": {
+        "mean": 0.429799,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "coverage": {
+        "mean": 0.8725,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "mean_tokens": {
+        "mean": 0,
+        "sample_sd": null,
+        "defined_runs": 1
+      },
+      "latency_ms_mean": {
+        "mean": 1.0206155,
+        "sample_sd": null,
+        "defined_runs": 1
+      }
+    }
+  }
+}

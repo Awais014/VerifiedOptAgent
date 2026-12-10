@@ -1,186 +1,134 @@
-# VerifiedOptAgent: Multi-Agent Auto-Formalization of Natural Language Operations into Verified Optimization Models
+# VerifiedOptAgent
 
-**Course:** AI4015 – Agentic Artificial Intelligence (Fall 2026)  
-**Deliverable:** Semester Project – Phase 1 (Technical Foundation & Baseline)  
-**Project Track:** G1 – LLM Agents that Translate Natural Language into Verified Optimization Models  
-**Supervisor:** Muhammad Sajjad  
-**Group Code:** G1-01  
-**Group Members:**  
-- **Muhammad Awais** (22I-0930) — *Group Head / Architecture & Multi-Agent Verification*  
+VerifiedOptAgent translates a two-shift operations brief into a linear or mixed-integer model, solves it with SciPy HiGHS, checks each constraint against its source sentence, and returns an allocation, a human-review decision, or an abstention.
 
----
+AI4015 Agentic Artificial Intelligence · Fall 2026 · G1-01 · Muhammad Awais (22I-0930) · Supervisor Muhammad Sajjad
 
-## 1. Project Overview
+## Phase 2 findings
 
-Operations teams in mission-critical environments (such as aviation ground handling, freight logistics, and disaster relief) describe planning problems in colloquial natural language (e.g., *"Can we handle the 17:00 arrival wave if two de-icing trucks are out of service?"*). However, industrial decision support systems demand formal mathematical optimization models (Linear Programming / Mixed-Integer Linear Programming).
+On 400 held-out cases from 50 operational scenarios, the offline verified system recovered all 50 transient omissions. It produced 300 exact models, escalated 100 persistent faults and accepted 249 cases. Every accepted case had the correct structure and objective. A single-pass solver accepted 150 incorrect models among 349 acceptances. All systems used the same inputs, reference scorer and HiGHS backend.
 
-Recent state-of-the-art auto-formalization systems (such as *LLMOPT*, ICLR 2025, and *OptiMUS*, ICML 2024) translate text into solver code, but rely exclusively on compiler return codes and solver execution syntax. They lack **requirement-level semantic verification**—silently dropping domain constraints, misassigning coefficient directions, and failing to know when to refuse an uncertain or contradictory specification. In operational settings, a silently dropped constraint can ground an entire aircraft fleet.
+| Policy | Exact models | Accepted | Errors among accepted | Generations per case |
+|---|---:|---:|---:|---:|
+| Single pass | 250/400 | 349 | 150/349 (42.98%) | 1.00 |
+| Solver-feedback proxy | 250/400 | 349 | 150/349 (42.98%) | 1.13 |
+| Verified | 300/400 | 249 | 0/249 (0%) | 2.00 |
+| Best of two | 300/400 | 349 | 100/349 (28.65%) | 2.00 |
 
-**VerifiedOptAgent** introduces the missing semantic verification and calibrated decision layer through a 5-role multi-agent architecture:
-1. **Parser Agent:** Decomposes unstructured natural language into decision variables, bounds, and categorized requirements with source sentence provenance.
-2. **Formalizer Agent:** Auto-formalizes parsed specifications into structured mathematical optimization contracts and executable solver representations.
-3. **Solver-Runner Tool:** Sandboxed execution engine running HiGHS via SciPy, extracting primal status, optimal objective values, allocations, and constraint slack variables.
-4. **Verifier Agent:** Conducts requirement-level constraint coverage (CCR), hallucinated constraint auditing (HCR), and linguistic paraphrase invariance (SIS) testing.
-5. **Explainer & Conformal Decision Agent:** Implements split-conformal risk control to mathematically guarantee an empirical error rate $\le \alpha$ (e.g., $\alpha = 0.05$), selectively outputting `ACCEPT_AND_EXECUTE`, `ESCALATE_TO_HUMAN`, or `ABSTAIN_UNCERTAIN` alongside actionable audit explanations.
+The deterministic parser covers the benchmark’s controlled two-shift language. It abstained on all five free-form Phase 1 prompts and all 200 public comparison problems. These transfer runs bound the scope of the headline figures.
 
----
+### Gap resolution
 
-## 2. System Architecture
+The middle comparison column uses the Phase 1 solver-feedback proxy on the same OpsOR-Shift data. LLMOPT’s published paper reports solving accuracy on public datasets. The separate E2 public comparison below uses that metric.
 
-```
-                                  [ Operational Problem Text ]
-                                               │
-                                               ▼
-                                      ┌─────────────────┐
-                                      │   ParserAgent   │
-                                      └────────┬────────┘
-                                               │ (Variables, Bounds, Sentences)
-                                               ▼
-                                      ┌─────────────────┐
-                                      │ FormalizerAgent │
-                                      └────────┬────────┘
-                                               │ (Pydantic Formal Optimization Model)
-                                               ▼
-                                      ┌─────────────────┐
-                                      │SolverRunnerTool │ (SciPy HiGHS Solver Backend)
-                                      └────────┬────────┘
-                                               │ (Primal Status, Objective, Slacks)
-                                               ▼
-                     ┌──────────────────────────────────────────────────┐
-                     │                  VerifierAgent                   │
-                     │  - Constraint Coverage Rate (CCR)                │
-                     │  - Hallucinated Constraint Audit (HCR)           │
-                     │  - Semantic Paraphrase Invariance (SIS)          │
-                     │  - Slack Degeneracy & Feasibility Check          │
-                     └─────────────────────────┬────────────────────────┘
-                                               │ (VerificationReport)
-                                               ▼
-                     ┌──────────────────────────────────────────────────┐
-                     │            Explainer & Conformal Agent           │
-                     │  - Non-Conformity Scoring: s(x, y)               │
-                     │  - Conformal Quantile Risk Threshold: q          │
-                     └─────────────────────────┬────────────────────────┘
-                                               │
-                  ┌────────────────────────────┼────────────────────────────┐
-                  ▼                            ▼                            ▼
-       [ ACCEPT_AND_EXECUTE ]         [ ESCALATE_TO_HUMAN ]        [ ABSTAIN_UNCERTAIN ]
-       (Guaranteed Risk <= alpha)    (Flagged Ambiguity Review)     (Refuse High-Risk)
-```
+| Phase 1 gap | Component | Metric | Base-paper method proxy | Verified result | Addressed? |
+|---|---|---|---:|---:|---|
+| Semantic verification | Source-row audit, independent wording probe and repair | CCR / HCR / paired invariance | 95.24% / 4.76% / 100% | 97.62% / 4.65% / 100% | Partially. All first-attempt omissions flagged. Extra-row rate exceeds the 3% target. |
+| Calibrated refusal | Held-out group threshold plus solver feasibility gate | Accepted error / coverage | 42.98% / 87.25% | 0% / 62.25% | Partially. The empirical target was met here. Population selective risk remains unestablished. |
+| Equal compute | Bounded adaptive retry and Best-of-N control | Exact models at two generations maximum | 62.50% (debugger) / 75.00% (Best of two) | 75.00% | Not demonstrated. The 20-point advantage over Best of two was absent. Live-token efficiency remains open. |
 
----
+## Run one brief
 
-## 3. Repository Structure
+Use Python 3.12 and Git. The default workflow runs on CPU without service credentials.
 
-```
-VerifiedOptAgent/
-├── data/
-│   ├── opsor_bench.json            # 5 realistic operational planning problem instances
-│   ├── perturbation_suite.json     # 20 controlled perturbation & corruption test cases
-│   ├── generate_dataset.py         # OpsOR-Bench dataset generator
-│   └── generate_perturbations.py   # Perturbation suite generator
-├── src/
-│   ├── schemas/
-│   │   ├── __init__.py
-│   │   └── contracts.py            # Pydantic contracts for models, constraints, reports
-│   ├── agents/
-│   │   ├── __init__.py
-│   │   ├── base.py                 # Abstract base agent and unified LLM provider
-│   │   ├── parser.py               # Requirement Decomposer & Entity Extractor
-│   │   ├── formalizer.py           # Mathematical Model Formalizer
-│   │   ├── verifier.py             # Requirement-Level Semantic Verifier (Gap 1)
-│   │   ├── conformal.py            # Conformal Risk Control & Refusal Engine (Gap 2)
-│   │   └── explainer.py            # Operational Dispatch Explainer & Triage
-│   ├── tools/
-│   │   ├── __init__.py
-│   │   ├── solver_runner.py        # HiGHS MILP/LP sandboxed execution engine
-│   │   └── paraphraser.py          # Semantic linguistic perturbation generator
-│   └── pipeline/
-│       ├── __init__.py
-│       ├── baseline_single.py      # Non-Agentic Single-LLM baseline
-│       ├── baseline_llmopt.py      # Base-Paper LLMOPT Iterative Solver Debugger
-│       └── verified_multi.py       # Proposed 5-Agent Verified Pipeline
-├── evaluation/
-│   ├── __init__.py
-│   ├── evaluate.py                 # 3-Way Comparative Benchmark Runner
-│   ├── metrics.py                  # Evaluation metrics (Accuracy, CCR, HCR, SIS, Risk)
-│   └── benchmark_results.json      # Structured benchmark evaluation results
-├── tests/
-│   └── test_pipeline.py            # Unit and integration test suite
-├── run_baseline.py                 # End-to-end interactive CLI runner
-├── requirements.txt                # Python package dependencies
-├── .gitignore                      # Git exclusion rules
-└── README.md                       # Project documentation
-```
-
----
-
-## 4. Benchmark Dataset: OpsOR-Bench
-
-OpsOR-Bench comprises realistic multi-step planning scenarios grounded in operational constraints:
-1. **OPS_01 (Airport Operations):** *Terminal Concourse Flight Gate Assignment Wave* — Binary integer programming allocating incoming flight banks across gate compatibility classes. Reference Objective: `$580.00`.
-2. **OPS_02 (Ground Logistics):** *De-Icing Truck Fleet Dispatch with Equipment Outages* — Mixed-integer programming scheduling high-capacity and standard de-icing trucks under equipment outages and glycol runoff limits. Reference Objective: `$1680.00`.
-3. **OPS_03 (Workforce Management):** *Airport Ground-Crew Shift Rostering & Rest Regulations* — Integer programming scheduling personnel across consecutive shifts under mandatory union rest rules. Reference Objective: `$4980.00`.
-4. **OPS_04 (Intermodal Freight):** *Intermodal Freight Multi-Hop Rail-Truck Routing* — Linear programming balancing rail track fees, truck hauling costs, and carbon tax levies. Reference Objective: `$11140.00`.
-5. **OPS_05 (Emergency Logistics):** *Disaster Relief Medical Supply Re-allocation* — Transportation network flow routing trauma packages from depots to clinics under bridge infrastructure limits. Reference Objective: `$590.00`.
-
----
-
-## 5. Initial Quantitative Baseline Results
-
-The initial baseline evaluation was performed across 20 test cases spanning 4 perturbation classes (Clean, Paraphrase, Dropped Constraints, and Contradictory Constraints) on OpsOR-Bench:
-
-| Evaluation Metric | Single-LLM Baseline | Base Paper: LLMOPT (ICLR 2025) | Proposed Multi-Agent Verified |
-| :--- | :---: | :---: | :---: |
-| **Formulation Accuracy (%)** | 50.0% | 50.0% | 30.0% (Clean only) |
-| **Constraint Coverage Rate (CCR %)** | *N/A (No Verifier)* | *N/A (No Verifier)* | **75.0%** |
-| **Hallucinated Constraint Rate (HCR %)** | *Unchecked* | *Unchecked* | **0.0%** |
-| **Semantic Invariance Score (SIS %)** | *Unchecked* | *Unchecked* | **68.4%** |
-| **Safety / Calibrated Control Rate (%)** | 75.0% | 75.0% | **100.0%** |
-| **Accepted Error Rate (Target $\le 5\%$)** | **33.3%** | **33.3%** | **0.0%** (Risk Guarantee Met) |
-| **Decisions: Accepted** | 15 | 15 | 6 |
-| **Decisions: Escalated to Human** | 0 *(Cannot Escalate)* | 0 *(Cannot Escalate)* | **2** |
-| **Decisions: Refused (Abstained)** | 5 | 5 | **12** |
-| **Average Tokens per Instance** | 245.9 | 262.4 | 678.4 |
-| **Average Solve Latency** | 0.0018s | 0.0022s | 0.0012s |
-
-### Key Experimental Insights:
-- **Flaw in Current SOTA (LLMOPT):** LLMOPT blindly accepted models with silently dropped constraints because the remaining sub-model was technically solvable, resulting in a **33.3% accepted error rate**.
-- **Conformal Risk Bound:** VerifiedOptAgent achieved **0.0% accepted error rate** ($\le \alpha = 0.05$), successfully escalating ambiguous cases to human dispatchers and refusing contradictory inputs.
-
----
-
-## 6. Installation & Quickstart
-
-### Prerequisites
-- Python 3.10+ (tested on Python 3.14 on Windows 11)
-- Git
-
-### 1. Clone the Repository
 ```bash
 git clone https://github.com/Awais014/VerifiedOptAgent.git
 cd VerifiedOptAgent
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m src.phase2 <<'END'
+Plan two shifts for freight loading. Use nonnegative whole units. Minimize cost at 4 per early unit and 7 per late unit. Schedule at least 18 units in total. Limit the early shift to 12 units. Limit the late shift to 10 units.
+END
 ```
 
-### 2. Install Dependencies
+The optimum is 12 early units and 6 late units at a cost of 90. The CLI prints JSON containing the candidate, solver status, allocation, audit, selected attempt, decision and event trace. Pass a UTF-8 text file as the positional argument to solve from disk. Unknown clauses go to review when a candidate exists. Solving a case never dispatches resources.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    T["Operational text"] --> P["Sentence parser"]
+    P --> F["Formalizer"]
+    F --> S["HiGHS solver"]
+    S --> V["Source and coefficient audit"]
+    V -->|Discrepancy| R["Retry or paraphrase probe"]
+    V -->|Check wording| R
+    R -->|Remaining budget| F
+    V --> D["Calibrated decision"]
+    S -->|Infeasible after retries| D
+    D --> O["Allocation, review or abstention"]
+```
+
+The formalizer receives text and bounded feedback. Evaluation references and fault labels stay in the experiment harness. The verifier independently reads source clauses, matches signed and scaled rows, and checks costs, types and bounds. When a candidate passes and a generation remains, the controller reformulates an alternate wording and compares both structures. The graph fingerprint uses two rounds of Weisfeiler–Lehman refinement on the variable–row incidence graph. A matching canonical signature also checks each named variable, objective and row. Variable renaming and arbitrary algebraic reformulations can fall outside this equivalence rule.
+
+The calibration step takes the largest audit score among correct feasible outputs in each eligible calibration group. It selects the order statistic at rank `ceil((n+1)(1-alpha))`. An unavailable rank defers all successful solves for review. This threshold measures compatibility with calibration examples. Conditional error among accepted cases is measured separately on test data.
+
+## Data and experiments
+
+`data/phase2.py` generates 90 numeric scenarios across five operational settings. The settings share one early/late allocation structure. Eight variants per scenario cover original wording, paraphrase, transient row omission, persistent RHS change, persistent extra row, contradiction, ratio policy and coupled policy. Faults are applied to generated candidates by the experiment harness. The 15 development, 25 calibration and 50 test groups are disjoint. The manifest records seed 4015 and all group assignments.
+
+| Experiment | Command | Saved evidence |
+|---|---|---|
+| E1 · Simple baseline | `python -m experiments.run --experiment E1` | `results/E1.json` |
+| E2 · Solver-feedback control | `python -m experiments.run --experiment E2` | `results/E2.json` |
+| E2 · Published comparison | Clone the pinned upstream history and run the commands below | `results/E2-public.json` |
+| E3 · Complete system | `python -m experiments.run --experiment E3` | `results/E3.json`, calibration and sample trajectories |
+| E4 · Gap-wise tests | `python -m experiments.run --experiment E4` and `python -m experiments.sweep` | `results/E4.json`, `results/compute-sweep.json` |
+| E5 · Remove audit, calibration or retry | `python -m experiments.run --experiment E5` | `results/E5.json` |
+| E6 · Efficiency and reliability | `python -m experiments.run --experiment E6` | `results/E6.json` |
+
 ```bash
-pip install -r requirements.txt
+python -m experiments.run              # main test run, 2,800 policy/case records
+python -m experiments.sweep            # E4 caps of 1, 2 and 3 generations
+python data/generate_dataset.py
+python -m experiments.transfer          # original Phase 1 prose
+git clone --filter=blob:none https://github.com/antgroup/LLMOPT.git ../LLMOPT
+python -m experiments.paper_benchmark ../LLMOPT
 ```
 
-### 3. Run the Unit Tests
+The main CSV is gzip-compressed at `results/cases-all.csv.gz`. Per-experiment runs write separate case files. To measure development iterations, use `--split dev --output outputs/dev --logs outputs/dev-logs`. To regenerate the figure, install `matplotlib==3.10.8` and run `python -m experiments.plot`. Timing varies by host. All reported offline policies consumed zero provider tokens and incurred zero API charges.
+
+![Offline compute and selective-execution measurements](results/comparison.png)
+
+### E2 public comparison
+
+| Paper-era test split | Cases | LLMOPT Qwen1.5-14B, published solving accuracy | VerifiedOptAgent offline, measured solving accuracy |
+|---|---:|---:|---:|
+| NL4Opt | 100 | 93.0% | 0/100 |
+| IndustryOR | 100 | 46.0% | 0/100 |
+
+The runner verifies file checksums at upstream revision `f46b2c5bcf749d8188b04a8e3a6c57dbfdf94dd3`, before the 2025 test-set revisions. Each question is passed to the same text-only pipeline. A missing solution counts as a miss. The published figures come from Table 1. The original trained checkpoint was not run locally. The controlled solver-feedback experiment implements one part of the base approach. [ICLR paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/fbe6dd68b0cf2b1d43b458d2b8ca31b0-Abstract-Conference.html) · [Pinned test files](https://github.com/antgroup/LLMOPT/tree/f46b2c5bcf749d8188b04a8e3a6c57dbfdf94dd3/data/testset)
+
+### Metrics and failure analysis
+
+Exact formulation accuracy compares named variable domains, objective terms and the multiset of canonical constraint rows to the reference. It credits a correctly modeled infeasible instance. CCR is the number of matching rows divided by reference rows. HCR is the number of unmatched candidate rows divided by emitted rows. SIS is the fraction of paired clean/paraphrase cases with matching models. Objective accuracy tests the optimum on feasible references. An accepted error means the accepted case lacks an exact model or a matching optimum. Undefined ratios are stored as JSON null.
+
+In E5, removing verification reduced exact accuracy to 62.5% and increased accepted error to 42.98%. Removing calibration kept exact accuracy at 75% but accepted 100 incorrect plans. Removing the second generation retained zero observed accepted errors and reduced acceptances from 249 to 199. In E6 the verified run averaged 2.34 ms per case with a 2.98 ms 95th percentile on the recorded host.
+
+| Example from group D1-01 | Trace and outcome |
+|---|---|
+| Clean allocation | Both wordings yield the same optimum and structure. The system accepts. |
+| Transient omission | The labor row is missing on attempt one. The audit requests it, the second formulation restores it and the system accepts. |
+| Persistent RHS change | Both attempts alter the demand value. HiGHS can solve the changed model. The source audit sends it for review. This accounts for 50 model failures. |
+| Persistent extra row | Both attempts add an unsupported late-shift cap. The optimum can stay the same. The audit sends it for review. This accounts for the other 50 model failures. |
+
+All eight sample trajectories include sentence inputs, candidate coefficients, solver outputs, audit findings and decision events. Persistent faults would require an alternative generator or human revision. The original-prose and public-benchmark failures arise before optimization, when the offline grammar cannot construct a candidate. [Sample trajectories](logs/trajectories-test.json) · [Development log](docs/devlog.md)
+
+## Optional chat model
+
+Set values from `.env.example` in the shell. The application reads exported variables. `OPENAI_API_KEY` authenticates the OpenAI endpoint. `OPT_MODEL` selects a model snapshot. `OPT_CHAT_URL` and `OPT_CHAT_API_KEY` configure an alternative Chat Completions endpoint. The adapter validates JSON against the existing Pydantic contract and charges the returned usage to a per-case budget. It never executes generated Python. A missing matching calibration artifact causes successful solves to go to review in the proposed policy.
+
 ```bash
-python tests/test_pipeline.py
+python -m experiments.run --provider chat --experiment E3 --split dev --output outputs/chat-dev --logs outputs/chat-dev/logs
+python -m src.phase2 brief.txt --provider chat --calibration outputs/chat-dev/calibration.json
 ```
 
-### 4. Run the End-to-End Baseline & Benchmark
-```bash
-python run_baseline.py
-```
+Chat experiments request temperature 0, record seeds 4015, 4016 and 4017, and report means and sample standard deviations for defined runs. The default token ceiling is 20,000 per case. These commands make billable calls when pointed at a commercial provider. Live model quality and pricing were not measured for this release. The adapter contract was exercised with a local response fixture.
 
----
+## Changes since Phase 1
 
-## 7. Next Phase Milestones (Phase 2 Preview)
+Phase 1 passed reference models into the inference pipeline, used a mock provider and a hand-set calibration sample, and compared a candidate optimum with a reference to approximate invariance. Phase 2 uses a text-only interface, group-held-out calibration, independent scoring and explicit paired reformulation. It adds an offline two-shift benchmark extension and an optional chat provider. The CLI serves as the operator interface. The original five problems and their historical baseline remain reproducible with `python data/generate_dataset.py`, `python data/generate_perturbations.py` and `python run_baseline.py`.
 
-- [ ] Connect online cloud LLMs (Gemini 2.5 Flash / Pro and GPT-4o) via API keys with full dynamic prompt generation.
-- [ ] Expand OpsOR-Bench to 50 large-scale multi-period operational scenarios.
-- [ ] Implement Weisfeiler-Lehman (WL) graph-isomorphism model equivalence verification.
-- [ ] Perform fine-grained token-budget ablation experiments to plot Pareto curves of Accuracy vs Compute.
+No supervisor feedback was supplied with the project files. The course requires the student-authored paper and both Turnitin reports for submission. The source and experiment results provide the evidence for that work.

@@ -1,0 +1,1227 @@
+{
+  "upstream_revision": "f46b2c5bcf749d8188b04a8e3a6c57dbfdf94dd3",
+  "paper_table": 1,
+  "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/fbe6dd68b0cf2b1d43b458d2b8ca31b0-Abstract-Conference.html",
+  "base_result_source": "reported by authors for LLMOPT Qwen1.5-14B",
+  "our_provider": "opsor-grammar-v2",
+  "datasets": {
+    "NL4Opt": {
+      "file": "data/testset/testset_NL4Opt.jsonl",
+      "sha256": "e8465346b46ca52ded085fcce7c43557b164577a921a0fd1ad2da1d6ef388073",
+      "n": 100,
+      "paper_solving_accuracy": 0.93,
+      "our_solving_accuracy": 0.0,
+      "cases": [
+        {
+          "id": 1,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 2,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 3,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 4,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 5,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 6,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 7,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 8,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 9,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 10,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 11,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 12,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 13,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 14,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 15,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 16,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 17,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 18,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 19,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 20,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 21,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 22,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 23,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 24,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 25,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 26,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 27,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 28,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 29,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 30,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 31,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 32,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 33,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 34,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 35,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 36,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 37,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 38,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 39,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 40,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 41,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 42,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 43,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 44,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 45,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 46,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 47,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 48,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 49,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 50,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 51,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 52,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 53,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 54,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 55,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 56,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 57,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 58,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 59,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 60,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 61,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 62,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 63,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 64,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 65,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 66,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 67,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 68,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 69,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 70,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 71,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 72,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 73,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 74,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 75,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 76,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 77,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 78,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 79,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 80,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 81,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 82,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 83,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 84,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 85,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 86,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 87,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 88,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 89,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 90,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 91,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 92,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 93,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 94,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 95,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 96,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 97,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 98,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 99,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 100,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        }
+      ]
+    },
+    "IndustryOR": {
+      "file": "data/testset/testset_IndustryOR.jsonl",
+      "sha256": "883f51b09b499bf2f3b8cd424cc8a91b3477c26de7c5de61f5193439a14ba1b0",
+      "n": 100,
+      "paper_solving_accuracy": 0.46,
+      "our_solving_accuracy": 0.0,
+      "cases": [
+        {
+          "id": 1,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 2,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 3,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 4,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 5,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 6,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 7,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 8,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 9,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 10,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 11,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 12,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 13,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 14,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 15,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 16,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 17,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 18,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 19,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 20,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 21,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 22,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 23,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 24,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 25,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 26,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 27,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 28,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 29,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 30,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 31,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 32,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 33,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 34,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 35,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 36,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 37,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 38,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 39,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 40,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 41,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 42,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 43,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 44,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 45,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 46,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 47,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 48,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 49,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 50,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 51,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 52,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 53,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 54,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 55,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 56,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 57,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 58,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 59,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 60,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 61,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 62,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 63,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 64,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 65,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 66,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 67,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 68,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 69,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 70,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 71,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 72,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 73,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 74,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 75,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 76,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 77,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 78,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 79,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 80,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 81,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 82,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 83,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 84,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 85,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 86,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 87,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 88,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 89,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 90,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 91,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 92,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 93,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 94,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 95,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 96,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 97,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 98,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 99,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        },
+        {
+          "id": 100,
+          "objective": null,
+          "correct": false,
+          "action": "ABSTAIN_UNCERTAIN"
+        }
+      ]
+    }
+  }
+}

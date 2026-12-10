@@ -1,0 +1,184 @@
+[
+  {
+    "id": "OPS_01",
+    "action": "ABSTAIN_UNCERTAIN",
+    "candidate": false,
+    "trace": [
+      {
+        "state": "parse",
+        "sentences": [
+          "During the 17:00 arrival wave, the airport operations team must assign 4 incoming flight banks (Flight 1: Widebody, Flight 2: Narrowbody-A, Flight 3: Narrowbody-B, Flight 4: Regional) to 3 terminal gates (Gate A, Gate B, Gate C).",
+          "Gate A can handle any aircraft.",
+          "Gate B can handle narrowbody or regional aircraft, but not widebody.",
+          "Gate C can only handle regional aircraft.",
+          "Each gate can accommodate at most one flight bank during this turnaround window.",
+          "Each flight bank must be assigned to exactly one compatible gate.",
+          "Passenger transfer delay penalties are as follows: Flight 1 costs $300 at Gate A.",
+          "Flight 2 costs $200 at Gate A, $120 at Gate B.",
+          "Flight 3 costs $180 at Gate A, $110 at Gate B.",
+          "Flight 4 costs $150 at Gate A, $90 at Gate B, $50 at Gate C.",
+          "Minimize the total passenger transfer delay penalty while respecting all gate compatibility and capacity limits."
+        ]
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 1,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 2,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "decision",
+        "selected_attempt": null,
+        "action": "ABSTAIN_UNCERTAIN",
+        "reason": "A variable domain, both unit costs and at least one supported requirement are required."
+      }
+    ]
+  },
+  {
+    "id": "OPS_02",
+    "action": "ABSTAIN_UNCERTAIN",
+    "candidate": false,
+    "trace": [
+      {
+        "state": "parse",
+        "sentences": [
+          "During freezing rain conditions, an airport winter dispatch operations center must clear 18 waiting aircraft on the de-icing pads before scheduled runway slot closures.",
+          "Two types of de-icing vehicles are available: Type 1 (high-capacity boom trucks) and Type 2 (standard trucks).",
+          "Due to pump repairs, two high-capacity trucks are out of service, leaving at most 3 high-capacity trucks available.",
+          "At most 6 standard trucks are available in the fleet.",
+          "In the allotted 2-hour operational window, each high-capacity truck can de-ice 4 aircraft, and each standard truck can de-ice 2 aircraft.",
+          "Total operational dispatch cost is $360 per high-capacity truck and $200 per standard truck.",
+          "Environmental regulations limit total chemical glycol spray to at most 1,800 liters; each dispatched high-capacity truck consumes 300 liters of glycol, and each standard truck consumes 150 liters.",
+          "Determine the fleet dispatch count of Type 1 and Type 2 trucks to de-ice at least 18 aircraft while minimizing total operating expenditure and respecting all equipment and environmental limits."
+        ]
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 1,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 2,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "decision",
+        "selected_attempt": null,
+        "action": "ABSTAIN_UNCERTAIN",
+        "reason": "A variable domain, both unit costs and at least one supported requirement are required."
+      }
+    ]
+  },
+  {
+    "id": "OPS_03",
+    "action": "ABSTAIN_UNCERTAIN",
+    "candidate": false,
+    "trace": [
+      {
+        "state": "parse",
+        "sentences": [
+          "An airline ground services manager must staff ramp agents across three 8-hour consecutive shifts (Shift 1: Morning, Shift 2: Afternoon, Shift 3: Night).",
+          "Flight schedules require at least 15 agents in Shift 1, at least 22 agents in Shift 2, and at least 10 agents in Shift 3.",
+          "Staff can be hired as Full-Time (working Shift 1 and Shift 2, regular pay $220/day) or Part-Time (working Shift 2 and Shift 3, regular pay $180/day), or Night-Specialists (working Shift 3 only, regular pay $120/day).",
+          "Union rest regulations state that total staff scheduled across all categories cannot exceed 35 agents.",
+          "Furthermore, to balance supervisory workload, the number of Full-Time agents cannot exceed twice the number of Part-Time agents.",
+          "Minimize total daily personnel payroll costs while meeting all shift staffing requirements."
+        ]
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 1,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 2,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "decision",
+        "selected_attempt": null,
+        "action": "ABSTAIN_UNCERTAIN",
+        "reason": "A variable domain, both unit costs and at least one supported requirement are required."
+      }
+    ]
+  },
+  {
+    "id": "OPS_04",
+    "action": "ABSTAIN_UNCERTAIN",
+    "candidate": false,
+    "trace": [
+      {
+        "state": "parse",
+        "sentences": [
+          "A regional cargo logistics controller must dispatch 300 tons of freight between an inland port and a coastal distribution center.",
+          "Transport can be routed using Freight Trains (mode 1) and Heavy Haul Trucks (mode 2).",
+          "Rail shipping costs $25 per ton and emits 12 kg of CO2 per ton.",
+          "Truck shipping costs $40 per ton and emits 28 kg of CO2 per ton.",
+          "A carbon penalty fee of $0.50 per kg of CO2 is added to the operational cost.",
+          "Hence total effective cost is $31 per ton for rail (25 + 0.5*12) and $54 per ton for truck (40 + 0.5*28).",
+          "Rail terminal siding capacity limits rail shipments to at most 220 tons.",
+          "Highway highway permits allow at most 180 tons to be hauled by truck.",
+          "For supply-chain resilience, regulations mandate that at least 60 tons must be shipped by truck.",
+          "Minimize the total effective logistics and carbon cost while delivering all 300 tons."
+        ]
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 1,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 2,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "decision",
+        "selected_attempt": null,
+        "action": "ABSTAIN_UNCERTAIN",
+        "reason": "A variable domain, both unit costs and at least one supported requirement are required."
+      }
+    ]
+  },
+  {
+    "id": "OPS_05",
+    "action": "ABSTAIN_UNCERTAIN",
+    "candidate": false,
+    "trace": [
+      {
+        "state": "parse",
+        "sentences": [
+          "During an emergency flood evacuation, medical supplies must be dispatched from two central stockpiles (Depot 1 and Depot 2) to two field clinics (Clinic Alpha and Clinic Beta).",
+          "Depot 1 has 100 emergency trauma kits available.",
+          "Depot 2 has 120 kits available.",
+          "Clinic Alpha requires at least 80 kits, and Clinic Beta requires at least 90 kits.",
+          "Transport transit risk units per kit are: Depot 1 to Alpha: 4 units; Depot 1 to Beta: 7 units; Depot 2 to Alpha: 6 units; Depot 2 to Beta: 3 units.",
+          "Due to washed-out bridge weight limits, the route from Depot 1 to Beta cannot carry more than 40 kits.",
+          "Minimize total transport transit risk while satisfying all clinic emergency demands."
+        ]
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 1,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "formulation_error",
+        "attempt": 2,
+        "message": "A variable domain, both unit costs and at least one supported requirement are required."
+      },
+      {
+        "state": "decision",
+        "selected_attempt": null,
+        "action": "ABSTAIN_UNCERTAIN",
+        "reason": "A variable domain, both unit costs and at least one supported requirement are required."
+      }
+    ]
+  }
+]

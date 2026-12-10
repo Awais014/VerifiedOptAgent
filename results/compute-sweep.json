@@ -1,0 +1,92 @@
+[
+  {
+    "attempt_cap": 1,
+    "policy": "debugger",
+    "semantic_accuracy": 0.625,
+    "coverage": 0.8725,
+    "accepted_error_rate": 0.429799,
+    "mean_generations": 1,
+    "mean_solver_calls": 1,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 1,
+    "policy": "proposed",
+    "semantic_accuracy": 0.625,
+    "coverage": 0.4975,
+    "accepted_error_rate": 0.0,
+    "mean_generations": 1,
+    "mean_solver_calls": 1,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 1,
+    "policy": "best_of_n",
+    "semantic_accuracy": 0.625,
+    "coverage": 0.8725,
+    "accepted_error_rate": 0.429799,
+    "mean_generations": 1,
+    "mean_solver_calls": 1,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 2,
+    "policy": "debugger",
+    "semantic_accuracy": 0.625,
+    "coverage": 0.8725,
+    "accepted_error_rate": 0.429799,
+    "mean_generations": 1.1275,
+    "mean_solver_calls": 1.1275,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 2,
+    "policy": "proposed",
+    "semantic_accuracy": 0.75,
+    "coverage": 0.6225,
+    "accepted_error_rate": 0.0,
+    "mean_generations": 2,
+    "mean_solver_calls": 2,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 2,
+    "policy": "best_of_n",
+    "semantic_accuracy": 0.75,
+    "coverage": 0.8725,
+    "accepted_error_rate": 0.286533,
+    "mean_generations": 2,
+    "mean_solver_calls": 2,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 3,
+    "policy": "debugger",
+    "semantic_accuracy": 0.625,
+    "coverage": 0.8725,
+    "accepted_error_rate": 0.429799,
+    "mean_generations": 1.255,
+    "mean_solver_calls": 1.255,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 3,
+    "policy": "proposed",
+    "semantic_accuracy": 0.75,
+    "coverage": 0.6225,
+    "accepted_error_rate": 0.0,
+    "mean_generations": 2.5025,
+    "mean_solver_calls": 2.5025,
+    "mean_tokens": 0
+  },
+  {
+    "attempt_cap": 3,
+    "policy": "best_of_n",
+    "semantic_accuracy": 0.75,
+    "coverage": 0.8725,
+    "accepted_error_rate": 0.286533,
+    "mean_generations": 3,
+    "mean_solver_calls": 3,
+    "mean_tokens": 0
+  }
+]
