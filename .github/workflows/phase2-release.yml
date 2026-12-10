@@ -1,0 +1,31 @@
+name: Publish Phase 2 source release
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/phase2-release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the tested source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -eu
+          if gh release view phase2-final --repo "$REPOSITORY" >/dev/null 2>&1; then
+            echo "The Phase 2 release already exists."
+            exit 0
+          fi
+          gh release create phase2-final --repo "$REPOSITORY" --target "$REVISION" \
+            --title 'Phase 2 source and evaluation' \
+            --notes 'VerifiedOptAgent source, reproducible E1–E6 experiments, trajectories and public benchmark comparison. See the README for installation and measured limitations.'
