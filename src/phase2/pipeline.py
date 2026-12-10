@@ -4,8 +4,8 @@ from time import perf_counter
 
 from src.tools.solver_runner import SolverRunnerTool
 from src.schemas.contracts import DecisionAction
-from .audit import audit
-from .formulation import sentences
+from .audit import audit, signature, wl_digest
+from .formulation import alternate_wording, sentences
 from .providers import GenerationError
 
 
@@ -32,6 +32,8 @@ def run(text, generator, policy, threshold, max_attempts=2):
         raise ValueError("max_attempts must be positive")
     start = perf_counter()
     traces = [{"state": "parse", "sentences": sentences(text)}]
+    input_text = text
+    probing = False
     feedback = ""
     best, best_rank = None, None
     calls = solves = 0
@@ -39,10 +41,16 @@ def run(text, generator, policy, threshold, max_attempts=2):
     for attempt in range(1, max_attempts + 1):
         calls += 1
         try:
-            model = generator.generate(text, feedback, attempt)
+            model = generator.generate(input_text, feedback, attempt)
         except (ValueError, GenerationError) as exc:
             feedback = str(exc)
             traces.append({"state": "formulation_error", "attempt": attempt, "message": feedback})
+            if probing:
+                previous, solved, report, _, selected = best
+                report["issues"].append("Paraphrase did not produce a model.")
+                report["score"] = 1.0
+                best = previous, solved, report, 1.0, selected
+                break
             if policy.strategy == "once" or isinstance(exc, GenerationError):
                 break
             continue
@@ -51,15 +59,31 @@ def run(text, generator, policy, threshold, max_attempts=2):
         solved = solver.solve(model)
         solves += 1
         traces.append({"state": "solve", "attempt": attempt, "solver": solved.model_dump()})
-        report = audit(text, model) if policy.verify else None
+        report = audit(input_text, model) if policy.verify else None
         if report is not None:
             traces.append({"state": "verify", "attempt": attempt, **report})
         score = report["score"] if report else 0.0
+        if probing:
+            previous, old_solution, primary_audit, old_score, selected = best
+            invariant = (solved.success and score == 0 and wl_digest(previous) == wl_digest(model)
+                         and signature(previous) == signature(model))
+            traces.append({"state": "invariance", "matched": invariant, "attempt": attempt})
+            if not invariant:
+                primary_audit["issues"].append("Paraphrase produced inconsistent structure or solver status.")
+                primary_audit["score"] = 1.0
+                best = previous, old_solution, primary_audit, 1.0, selected
+            break
         rank = (solved.success, -score, len(model.constraints))
         if best is None or rank > best_rank:
             best, best_rank = (model, solved, report, score, attempt), rank
         if policy.strategy == "once":
             break
+        if policy.verify and solved.success and not score and attempt < max_attempts:
+            alternative = alternate_wording(text)
+            if alternative != text:
+                input_text, feedback, probing = alternative, "", True
+                traces.append({"state": "paraphrase", "text": alternative})
+                continue
         if policy.strategy != "sample" and solved.success and not (policy.strategy == "review" and score > 0):
             break
         feedback = solved.status_message if not solved.success else ""

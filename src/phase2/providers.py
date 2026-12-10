@@ -27,7 +27,8 @@ class ChatProvider:
         self.tokens = 0
         self.seed = seed
         self.endpoint = endpoint or os.getenv("OPT_CHAT_URL", "https://api.openai.com/v1/chat/completions")
-        self.key = os.getenv("OPENAI_API_KEY")
+        self.key = (os.getenv("OPENAI_API_KEY") if self.endpoint.startswith("https://api.openai.com/")
+                    else os.getenv("OPT_CHAT_API_KEY"))
         if self.endpoint.startswith("https://api.openai.com/") and not self.key:
             raise ValueError("Set OPENAI_API_KEY to use the OpenAI endpoint.")
 

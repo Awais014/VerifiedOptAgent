@@ -36,9 +36,7 @@ def main():
     print("=" * 80)
 
     # Load problem instance
-    data_path = Path("data/opsor_bench.json")
-    if not data_path.exists():
-        data_path = Path("VerifiedOptAgent/data/opsor_bench.json")
+    data_path = Path(__file__).resolve().parent / "data/opsor_bench.json"
 
     with open(data_path, "r", encoding="utf-8") as f:
         bench_data = json.load(f)

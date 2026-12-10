@@ -13,7 +13,7 @@ def row_key(coeff, sense, rhs):
     sign = -1 if sense == ">=" or (sense == "==" and pairs and pairs[0][1] < 0) else 1
     scale = abs(pairs[0][1]) if pairs else abs(rhs) or 1
     return (tuple((k, round(v * sign / scale, 9)) for k, v in pairs),
-            "==" if sense == "==" else "<=", round(rhs * sign / scale, 9))
+            "==" if sense == "==" else "<=", round(rhs * sign / scale, 9) or 0.0)
 
 
 def row_keys(model):

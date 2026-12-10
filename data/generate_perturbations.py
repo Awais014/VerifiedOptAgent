@@ -18,7 +18,7 @@ from src.schemas.contracts import (
 
 
 def generate_perturbations():
-    bench_path = Path("VerifiedOptAgent/data/opsor_bench.json")
+    bench_path = Path(__file__).resolve().parent / "opsor_bench.json"
     with open(bench_path, "r", encoding="utf-8") as f:
         raw_data = json.load(f)
 
@@ -91,7 +91,7 @@ def generate_perturbations():
                 "corrupt_formalization": True,
             })
 
-    out_path = Path("VerifiedOptAgent/data/perturbation_suite.json")
+    out_path = Path(__file__).resolve().parent / "perturbation_suite.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(test_cases, f, indent=2)
 

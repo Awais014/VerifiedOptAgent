@@ -75,3 +75,12 @@ def formulate(text):
         constraints=[LinearConstraint(name=f"r{i}", coefficients=coeff, sense=sense, rhs=rhs, source_sentence=source)
                      for i, (source, sense, rhs, coeff) in enumerate(reading.rules, 1)],
     )
+
+
+def alternate_wording(text):
+    """Rewrite supported independent clauses, preserving their original order and quantities."""
+    text = re.sub(r"Schedule at least (\d+) units in total\.", r"Together the shifts must cover \1 units or more.", text)
+    if "Together the shifts must cover" in text and "Schedule at least" not in text:
+        # The second pair also changes briefs originally supplied in the alternate wording.
+        text = re.sub(r"The (early|late) shift can handle at most (\d+) units\.", r"Limit the \1 shift to \2 units.", text)
+    return text

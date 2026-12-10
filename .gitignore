@@ -4,8 +4,12 @@ __pycache__/
 *.log
 .env
 .pytest_cache/
-results/
 outputs/
 *.pdf
 venv/
 .vscode/
+.venv/
+.env.*
+!.env.example
+data/opsor_bench.json
+data/perturbation_suite.json

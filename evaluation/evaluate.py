@@ -23,9 +23,7 @@ from evaluation.metrics import OptimizationEvaluationMetrics
 
 
 def run_benchmark():
-    data_path = Path("data/perturbation_suite.json")
-    if not data_path.exists():
-        data_path = Path("VerifiedOptAgent/data/perturbation_suite.json")
+    data_path = Path(__file__).resolve().parents[1] / "data/perturbation_suite.json"
 
     with open(data_path, "r", encoding="utf-8") as f:
         test_cases = json.load(f)
@@ -113,9 +111,7 @@ def run_benchmark():
     print("=" * 95)
 
     # Save to disk
-    out_file = Path("evaluation/benchmark_results.json")
-    if not out_file.parent.exists():
-        out_file = Path("VerifiedOptAgent/evaluation/benchmark_results.json")
+    out_file = Path(__file__).resolve().with_name("benchmark_results.json")
     out_file.parent.mkdir(parents=True, exist_ok=True)
     benchmark_payload = {
         "metrics_single_llm": metrics_single,

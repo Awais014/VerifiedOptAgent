@@ -350,7 +350,7 @@ def create_opsor_bench():
     ))
 
     # Save to JSON
-    out_dir = Path("VerifiedOptAgent/data")
+    out_dir = Path(__file__).resolve().parent
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "opsor_bench.json"
 
